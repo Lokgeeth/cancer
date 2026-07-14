@@ -1,0 +1,60 @@
+
+======================================================================
+Part 1: Baseline FFNN — layer-by-layer matrix dimensions
+============================================================
+fc1 (Input -> Hidden1)       W1: (10, 20)   b1: (10,)  -> 210 params
+fc2 (Hidden1 -> Hidden2)     W2: (10, 10)   b2: (10,)  -> 110 params
+fc3 (Hidden2 -> Hidden3)     W3: (10, 10)   b3: (10,)  -> 110 params
+fc4 (Hidden3 -> Hidden4)     W4: (10, 10)   b4: (10,)  -> 110 params
+fc5 (Hidden4 -> Hidden5)     W5: (10, 10)   b5: (10,)  -> 110 params
+fc6 (Hidden5 -> Output)      W6: (1, 10)    b6: (1,)   -> 11 params
+------------------------------------------------------------
+Hand-computed total trainable parameters: 661
+
+Verification via model.named_parameters():
+fc1.weight           (10, 20)  (200 params)
+fc1.bias             (10,)  (10 params)
+fc2.weight           (10, 10)  (100 params)
+fc2.bias             (10,)  (10 params)
+fc3.weight           (10, 10)  (100 params)
+fc3.bias             (10,)  (10 params)
+fc4.weight           (10, 10)  (100 params)
+fc4.bias             (10,)  (10 params)
+fc5.weight           (10, 10)  (100 params)
+fc5.bias             (10,)  (10 params)
+fc6.weight           (1, 10)  (10 params)
+fc6.bias             (1,)  (1 params)
+TOTAL trainable parameters: 661
+
+======================================================================
+PART 2: Regularization comparison
+======================================================================
+Baseline: ran 300 epochs (no early stop), final train_loss=0.0000, final val_loss=0.2757, min val_loss=0.0003 at epoch 207
+Regularized: stopped_early=True at epoch 41, restored best epoch=31, best val_loss=0.1038
+
+======================================================================
+PART 3: Optimizer x Loss comparison matrix
+======================================================================
+SGD+MSE    epochs= 90 train_loss=0.0193 val_loss=0.0160 test_acc=0.9737
+SGD+BCE    epochs= 46 train_loss=0.0929 val_loss=0.0551 test_acc=0.9649
+Adam+MSE   epochs= 33 train_loss=0.0239 val_loss=0.0166 test_acc=0.9649
+Adam+BCE   epochs= 31 train_loss=0.1140 val_loss=0.1038 test_acc=0.9912
+
+| Metric | SGD+MSE | SGD+BCE | Adam+MSE | Adam+BCE |
+|---|---|---|---|---|
+| Epochs to Converge | 90 | 46 | 33 | 31 |
+| Final Training Loss | 0.0193 | 0.0929 | 0.0239 | 0.1140 |
+| Final Validation Loss | 0.0160 | 0.0551 | 0.0166 | 0.1038 |
+| Final Test Accuracy | 0.9737 | 0.9649 | 0.9649 | 0.9912 |
+
+======================================================================
+PART 4: Advanced evaluation of best model (Adam + BCELoss)
+======================================================================
+{'TN': 72, 'FP': 0, 'FN': 1, 'TP': 41, 'accuracy': np.float64(0.9912280701754386), 'precision': 1.0, 'recall_sensitivity': 0.9761904761904762, 'specificity': np.float64(1.0), 'f1_score': 0.9879518072289156, 'roc_auc': 0.9943783068783068}
+
+======================================================================
+Assembling composite dashboard
+======================================================================
+Saved dashboard to /Users/mohith/cancer/outputs/plots/dashboard.png
+
+All outputs written to /Users/mohith/cancer/outputs/
